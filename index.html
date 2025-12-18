@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title></title>
+
+  <style>
+    
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .app {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .word {
+      padding: 10px;
+      background: #e3e7ee;
+      border-radius: 8px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .drop-zone {
+      border: 2px dashed #999;
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 12px;
+      background: #fafafa;
+    }
+
+    .drop-zone.correct {
+      border-color: #2ecc71;
+      background: #eafaf1;
+    }
+
+    .drop-zone.wrong {
+      border-color: #e74c3c;
+      background: #fdecea;
+    }
+
+    .message {
+      font-weight: bold;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <div class="options">
+      <div class="word" draggable="true">house</div>
+      <div class="word" draggable="true">horse</div>
+      <div class="word" draggable="true">hat</div>
+      <div class="word" draggable="true">hotdog</div>
+    </div>
+
+    <div class="drop-zone" id="dropZone"></div>
+    <div class="message" id="message"></div>
+
+  </div>
+
+  <script>
+    const words = document.querySelectorAll('.word');
+    const dropZone = document.getElementById('dropZone');
+    const message = document.getElementById('message');
+    const correctAnswer = 'house';
+
+    words.forEach(word => {
+      word.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', word.textContent);
+      });
+    });
+
+    dropZone.addEventListener('dragover', e => {
+      e.preventDefault();
+    });
+
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      const droppedWord = e.dataTransfer.getData('text/plain');
+      dropZone.textContent = droppedWord;
+
+      if (droppedWord === correctAnswer) {
+        dropZone.classList.add('correct');
+        dropZone.classList.remove('wrong');
+        message.textContent = 'Correct!';
+      } else {
+        dropZone.classList.add('wrong');
+        dropZone.classList.remove('correct');
+        message.textContent = 'Try again.';
+      }
+    });
+  </script>
+</body>
+</html>
